@@ -13,10 +13,8 @@ See `README.md` for setup, dev commands, and deployment instructions.
 
 | Route     | File                      | Notes                                                                 |
 |-----------|---------------------------|-----------------------------------------------------------------------|
-| `/`       | `src/pages/index.astro`   | Landing page — gallery, project and social links are hardcoded here   |
+| `/`       | `src/pages/index.astro`   | Landing page — gallery, project, résumé and social links hardcoded here |
 | `/resume/`| `src/pages/resume.astro`  | Full resume, rendered from `resume.json`                              |
-
-The landing page's "Download PDF" button lazy-imports `downloadResumePdf` from `DownloadButton.jsx` on hover/click, so the ~2.5 MB PDF bundle never loads with the page. Keep it that way.
 
 ---
 

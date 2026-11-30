@@ -10,10 +10,11 @@ const year = new Date().getFullYear();
 
 // `em` renders the trailing word in italics, e.g. Pillow *Fables*.
 const links = [
-  { name: "Gallery", href: "https://gallery.jaygovindsahu.com", domain: "gallery.jaygovindsahu.com" },
+  { name: "Gallery", href: "https://jays.gallery", domain: "jays.gallery" },
   { name: "Resumetrics", href: "https://resumetrics.io", domain: "resumetrics.io" },
   { name: "Pillow ", em: "Fables", href: "https://pillowfables.com", domain: "pillowfables.com" },
-  { name: "Dataguide", href: "https://dataguide.dev", domain: "dataguide.dev" },
+  { name: "Data Engineer’s Guide", href: "https://dataguide.dev", domain: "dataguide.dev" },
+  { name: "Data Engineer Résumé", href: "/resume/", domain: "/resume" },
 ];
 
 const socials = [
@@ -21,12 +22,15 @@ const socials = [
   { name: "Instagram", href: "https://instagram.com/sahuspix" },
 ];
 
-const role = currentRole ? `${meta.headline} · ${currentRole.company}` : meta.headline;
+// The day job is one thread among several here, not the headline —
+// the job title lives on /resume/ (from meta.headline).
+const pursuits = "Photography · Stories · Software";
+const dayJob = currentRole ? ` at ${currentRole.company}` : "";
 ---
 
 <Base
-  title={`${meta.name} — ${meta.headline}`}
-  description={`${role}. Résumé, side projects, gallery and links.`}
+  title={meta.name}
+  description={`Data engineer${dayJob} who also takes photographs and makes small tools for the web. Résumé, gallery and side projects.`}
 >
   <div class="landing min-h-screen flex flex-col gap-14 lg:gap-24 px-[22px] py-7 md:px-12 md:py-12 lg:px-16">
 
@@ -47,31 +51,14 @@ const role = currentRole ? `${meta.headline} · ${currentRole.company}` : meta.h
       <!-- ── INTRO ───────────────────────────────────────────── -->
       <section class="flex flex-col gap-5 md:gap-7">
         <p class="m-0 font-mono text-[11px] md:text-xs tracking-[0.16em] uppercase text-[color:var(--accent)]">
-          {role}
+          {pursuits}
         </p>
         <h1 class="name m-0 font-display font-light text-[color:var(--ink)]">
           {firstName}<br /><em class="italic text-[color:var(--accent)]">{lastName}</em>
         </h1>
         <p class="m-0 max-w-[400px] font-body text-base md:text-[17px] leading-[1.65] text-[color:var(--muted)]">
-          Sixteen years building data platforms across streaming, retail and finance — plus a few things of my own on the side.
+          I take photographs and make small tools for the web. By day, I build data platforms{dayJob}.
         </p>
-        <div class="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 sm:gap-3 pt-1.5 sm:pt-2">
-          <a
-            href="/resume/"
-            class="btn inline-flex items-center justify-between sm:justify-start gap-2.5 min-h-[52px] sm:min-h-[48px] px-[22px] sm:px-6 rounded-full font-body text-[15px] font-medium bg-[color:var(--ink)] text-[color:var(--paper)] hover:bg-[color:var(--accent)] transition-colors"
-          >
-            Read the résumé
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-          </a>
-          <button
-            type="button"
-            id="pdf-download"
-            class="btn no-print inline-flex items-center justify-between sm:justify-start gap-2.5 min-h-[52px] sm:min-h-[48px] px-[22px] sm:px-6 rounded-full font-body text-[15px] font-medium border border-[color:var(--ink)] text-[color:var(--ink)] hover:border-[color:var(--accent)] hover:text-[color:var(--accent)] disabled:opacity-60 disabled:cursor-wait transition-colors"
-          >
-            <span data-label>Download PDF</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v13M6 11l6 6 6-6M5 20h14" /></svg>
-          </button>
-        </div>
       </section>
 
       <!-- ── INDEX ───────────────────────────────────────────── -->
@@ -90,7 +77,7 @@ const role = currentRole ? `${meta.headline} · ${currentRole.company}` : meta.h
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span class="flex flex-col gap-1 md:contents">
-                  <span class="row-title font-display text-[36px] md:text-[46px] leading-none">
+                  <span class="row-title font-display text-[36px] md:text-[46px] leading-[1.05]">
                     {link.name}{link.em && <em>{link.em}</em>}
                   </span>
                   <span class="font-mono text-[11px] md:text-xs text-[color:var(--muted)]">{link.domain}</span>
@@ -106,44 +93,12 @@ const role = currentRole ? `${meta.headline} · ${currentRole.company}` : meta.h
     </main>
 
     <!-- ── FOOTER ──────────────────────────────────────────── -->
-    <footer class="w-full max-w-[1200px] mx-auto mt-auto flex justify-between flex-wrap gap-4 pt-[22px] border-t border-[color:var(--rule)] font-mono text-[11px] tracking-[0.06em] text-[color:var(--muted)]">
-      <span>© {year} {meta.name}</span>
-      <span>Based in Pennsylvania</span>
+    <!-- Below lg the index's own bottom rule sits just above, so skip a second one -->
+    <footer class="w-full max-w-[1200px] mx-auto mt-auto lg:pt-[22px] lg:border-t border-[color:var(--rule)] font-mono text-[11px] tracking-[0.06em] text-[color:var(--muted)]">
+      © {year} {meta.name}
     </footer>
   </div>
 </Base>
-
-<script>
-  // The PDF renderer bundle is ~2.5 MB, so it is only fetched once the
-  // visitor shows intent (hover/focus) or clicks — never on page load.
-  const button = document.getElementById("pdf-download") as HTMLButtonElement | null;
-  const label = button?.querySelector<HTMLElement>("[data-label]");
-
-  const loadPdfModules = () =>
-    Promise.all([import("../components/DownloadButton.jsx"), import("../data/resume.json")]);
-
-  let modules: ReturnType<typeof loadPdfModules> | undefined;
-  const preload = () => (modules ??= loadPdfModules());
-  const warmUp = () => preload().catch(() => (modules = undefined));
-
-  button?.addEventListener("pointerenter", warmUp, { once: true });
-  button?.addEventListener("focus", warmUp, { once: true });
-  button?.addEventListener("click", async () => {
-    if (!button || !label) return;
-    button.disabled = true;
-    label.textContent = "Preparing…";
-    try {
-      const [{ downloadResumePdf }, { default: resume }] = await preload();
-      await downloadResumePdf(resume);
-    } catch (error) {
-      modules = undefined; // allow a retry after a failed chunk load
-      console.error(error);
-    } finally {
-      button.disabled = false;
-      label.textContent = "Download PDF";
-    }
-  });
-</script>
 
 <style>
   .name {
@@ -157,8 +112,7 @@ const role = currentRole ? `${meta.headline} · ${currentRole.company}` : meta.h
     }
   }
 
-  .landing a:focus-visible,
-  .landing button:focus-visible {
+  .landing a:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
